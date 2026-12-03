@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oyuncu Emre</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0221;
+    --card: #1a0b3b;
+    --pink: #ff2e97;
+    --cyan: #00f0ff;
+    --lime: #b6ff3b;
+    --text: #f1e9ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    line-height: 1.6;
+    background-image:
+      linear-gradient(rgba(0,240,255,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,240,255,.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  h1, h2, h3, .pixel { font-family: 'Press Start 2P', monospace; line-height: 1.5; }
+  section { max-width: 900px; margin: 0 auto; padding: 64px 20px; }
+
+  /* Hero */
+  .hero { text-align: center; padding-top: 90px; }
+  .hero h1 { font-size: clamp(1.1rem, 4.5vw, 2rem); color: var(--cyan); text-shadow: 0 0 12px var(--cyan); }
+  .hero p { margin: 24px 0 32px; font-size: 1.1rem; }
+  .blink { animation: blink 1s steps(2) infinite; color: var(--pink); }
+  @keyframes blink { 50% { opacity: 0; } }
+  .btn {
+    display: inline-block;
+    font-family: 'Press Start 2P', monospace;
+    font-size: .7rem;
+    padding: 14px 20px;
+    background: var(--pink);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 10px;
+    box-shadow: 0 5px 0 #a3125f;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translateY(3px); box-shadow: 0 2px 0 #a3125f; }
+
+  h2 { font-size: clamp(.8rem, 3.5vw, 1.1rem); color: var(--lime); margin-bottom: 28px; }
+
+  /* Character card */
+  .char {
+    background: var(--card);
+    border: 3px solid var(--cyan);
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 0 20px rgba(0,240,255,.3);
+  }
+  .char h3 { font-size: .85rem; color: var(--pink); margin-bottom: 12px; }
+  .stat { margin-top: 16px; }
+  .stat span { font-size: .9rem; font-weight: 700; }
+  .bar { height: 14px; background: #2a1659; border-radius: 8px; overflow: hidden; margin-top: 6px; }
+  .bar i {
+    display: block; height: 100%; width: 0;
+    background: linear-gradient(90deg, var(--pink), var(--cyan));
+    border-radius: 8px;
+    animation: fill 1.6s ease-out forwards;
+  }
+  @keyframes fill { to { width: var(--w); } }
+
+  /* Games */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .game {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 24px;
+    border: 3px solid transparent;
+    transition: transform .2s, border-color .2s;
+  }
+  .game:hover { transform: translateY(-6px) rotate(-1deg); border-color: var(--lime); }
+  .game .emoji { font-size: 2.6rem; }
+  .game h3 { font-size: .8rem; margin: 12px 0 6px; color: var(--cyan); }
+  .game .title { color: var(--lime); font-weight: 700; margin-bottom: 8px; }
+
+  /* Platforms */
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .tag {
+    padding: 8px 16px; border-radius: 999px;
+    background: #2a1659; border: 2px solid var(--pink);
+    font-weight: 700; font-size: .9rem;
+  }
+
+  /* Contact */
+  .contact { text-align: center; }
+  .contact p { margin-bottom: 24px; }
+  footer { text-align: center; padding: 32px 20px; font-size: .8rem; opacity: .6; }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <h1>&gt; Oyuncu Emre giriş yaptı<span class="blink">_</span></h1>
+  <p>Level 1: Merhaba! Burası benim oyun üssüm.</p>
+  <a class="btn" href="#hakkimda">BAŞLA ▶</a>
+</section>
+
+<section id="hakkimda">
+  <h2>Level 2: Karakter Kartı</h2>
+  <div class="char">
+    <h3>OYUNCU: EMRE</h3>
+    <p>Sınıf: Gündelik Kahraman. Güçlü yanlar: sabırla ekin biçmek ve geceleri kendime koca kaleler inşa etmek. Zayıf yanlar: "bir tur daha" deyip sabahı etmek.</p>
+    <div class="stat"><span>🌾 Çiftlik Sabrı</span><div class="bar"><i style="--w:90%"></i></div></div>
+    <div class="stat"><span>🧱 İnşa Yeteneği</span><div class="bar"><i style="--w:85%"></i></div></div>
+    <div class="stat"><span>☕ Uykusuzluk Direnci</span><div class="bar"><i style="--w:60%"></i></div></div>
+  </div>
+</section>
+
+<section id="oyunlar">
+  <h2>Level 3: Favori Oyunlar</h2>
+  <div class="grid">
+    <div class="game">
+      <div class="emoji">🐔</div>
+      <h3>HAY DAY</h3>
+      <div class="title">Çiftlik Ustası</div>
+      <p>Ekin diker, hayvan besler, siparişleri yetiştiririm. Sakinliğin oyunu.</p>
+    </div>
+    <div class="game">
+      <div class="emoji">⛏️</div>
+      <h3>MINECRAFT</h3>
+      <div class="title">Blok Mimarı</div>
+      <p>Sonsuz dünya, sonsuz fikir. Önce ev yaparım, sonra koca bir krallık.</p>
+    </div>
+  </div>
+</section>
+
+<section id="platformlar">
+  <h2>Level 4: Platformlar</h2>
+  <div class="tags">
+    <span class="tag">📱 Mobil</span>
+    <span class="tag">💻 PC</span>
+    <span class="tag">🎮 Konsol</span>
+  </div>
+</section>
+
+<section class="contact" id="iletisim">
+  <h2>Level 5: Co-op için bana ulaş</h2>
+  <p>Birlikte çiftlik kuralım ya da dünyayı birlikte inşa edelim!</p>
+  <a class="btn" href="mailto:ornek@mail.com">MESAJ GÖNDER ✉</a>
+</section>
+
+<footer>© 2026 Oyuncu Emre · Oyun devam ediyor...</footer>
+
+</body>
+</html>
